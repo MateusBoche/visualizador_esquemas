@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Esquemas Elétricos</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+
+        }
+
+
+
+        .topo {
+
+            background: #0d47a1;
+
+            color: white;
+
+            padding: 18px 40px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow: 0 2px 8px #ccc;
+
+        }
+
+
+
+        .titulo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+
+        .titulo h1 {
+
+            margin: 0;
+
+            font-size: 24px;
+
+        }
+
+
+
+        .usuario {
+
+            background: rgba(255,255,255,0.15);
+
+            padding: 10px 15px;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+        }
+
+
+
+        .btn-logout {
+
+            margin-left: 12px;
+
+            background: #d32f2f;
+
+            color: white;
+
+            border: none;
+
+            padding: 8px 14px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            transition: .2s;
+
+        }
+
+
+
+        .btn-logout:hover {
+
+            background: #b71c1c;
+
+            transform: scale(1.05);
+
+        }
+
+
+
+        .container {
+
+            padding: 35px;
+
+        }
+
+
+
+        .barra {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            max-width: 800px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+
+        .filtro {
+
+            width: 400px;
+
+            padding: 13px 15px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+
+        }
+
+
+
+        .filtro:focus {
+
+            border-color: #0d47a1;
+
+            box-shadow: 0 0 5px #90caf9;
+
+        }
+
+
+
+        .contador {
+
+            color: #555;
+
+            font-size: 14px;
+
+        }
+
+
+
+        ul {
+
+            list-style: none;
+
+            padding: 0;
+
+            max-width: 800px;
+
+        }
+
+
+
+        li {
+
+            background: white;
+
+            margin-bottom: 12px;
+
+            padding: 18px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 2px 8px #ddd;
+
+            transition: .2s;
+
+        }
+
+
+
+        li:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 5px 12px #ccc;
+
+        }
+
+
+
+        a {
+
+            text-decoration: none;
+
+            color: #0d47a1;
+
+            font-weight: bold;
+
+            display: block;
+
+            font-size: 15px;
+
+        }
+
+
+
+        a:hover {
+
+            color: #1565c0;
+
+        }
+
+
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="topo">
+
+
+    <div class="titulo">
+
+        <span style="font-size:30px">📄</span>
+
+        <h1>Esquemas Elétricos</h1>
+
+    </div>
+
+
+
+
+    <div class="usuario">
+
+
+        Bem-vindo(a),
+
+
+        <b th:text="${usuario}">
+            Usuário
+        </b>
+
+
+
+        <form th:action="@{/logout}" method="post">
+
+
+            <button class="btn-logout" type="submit">
+
+                Sair
+
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+<div class="container">
+
+
+    <div class="barra">
+
+
+
+        <input
+
+                type="text"
+
+                id="filtro"
+
+                class="filtro"
+
+                placeholder="🔍 Pesquisar esquema elétrico...">
+
+
+
+
+        <div class="contador">
+
+
+            Total:
+
+            <b th:text="${#lists.size(arquivos)}">
+                0
+            </b>
+
+            esquemas
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+    <ul id="listaPDF">
+
+
+
+        <li th:each="pdf : ${arquivos}">
+
+
+
+            <a
+
+                    th:text="'📄 ' + ${pdf}"
+
+                    th:href="@{/pdfs/abrir(arquivo=${pdf})}">
+
+            </a>
+
+
+
+        </li>
+
+
+
+    </ul>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+    const filtro = document.getElementById("filtro");
+
+
+    const lista = document.querySelectorAll("#listaPDF li");
+
+
+
+    filtro.addEventListener("keyup", function(){
+
+
+        let texto = filtro.value.toLowerCase();
+
+
+
+        lista.forEach(item => {
+
+
+            let nome = item.textContent.toLowerCase();
+
+
+
+            item.style.display = nome.includes(texto)
+
+                ? ""
+
+                : "none";
+
+
+        });
+
+
+    });
+
+
+</script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+services:
+
+  postgres:
+
+    image: postgres:17
+
+    container_name: postgres_esquemas
+
+    restart: always
+
+    environment:
+      POSTGRES_DB: visualizador_esquemas
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    ports:
+      - "5436:5432"
+
+
+
+  assistencia:
+
+    build: .
+
+    container_name: sistema_esquemas
+
+    restart: always
+
+
+    depends_on:
+      - postgres
+
+
+    ports:
+      - "8080:8080"
+
+
+    volumes:
+
+      - /dados/pdfs:/dados/pdfs
+
+
+
+volumes:
+
+  postgres_data:
