@@ -82,6 +82,17 @@ document.addEventListener("keydown", function (event) {
 
         return false;
     }
+    // Ctrl + Shift + S
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+
+        console.log("Ctrl + S / Ctrl + Shift + S bloqueado");
+
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+
+        return false;
+    }
 
 
 }, true);

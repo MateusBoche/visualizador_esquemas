@@ -21176,3 +21176,9 @@ window.addEventListener("DOMContentLoaded", () => {
 
 });
 //# sourceMappingURL=viewer.mjs.map
+const params = new URLSearchParams(window.location.search);
+
+const usuario = params.get("usuario");
+
+document.getElementById("watermark-user").innerText =
+    "Usuário: " + usuario;

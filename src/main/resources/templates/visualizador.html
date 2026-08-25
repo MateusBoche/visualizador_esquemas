@@ -24,8 +24,7 @@
 <body>
 
 <iframe
-        th:src="|/web/viewer.html?file=/visualizar/${arquivo}|">
+        th:src="@{/web/viewer.html(file='/visualizar/' + ${arquivo}, usuario=${usuario})}">
 </iframe>
-
 </body>
 </html>

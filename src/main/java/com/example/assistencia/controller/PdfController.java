@@ -70,12 +70,19 @@ public class PdfController {
             Model model
     ){
 
-        System.out.println("ABRINDO: " + arquivo);
+        Authentication authentication =
+                SecurityContextHolder
+                        .getContext()
+                        .getAuthentication();
 
+        String usuario = authentication.getName();
+
+        System.out.println("USUARIO NO VISUALIZADOR: " + usuario);
+
+        model.addAttribute("usuario", usuario);
         model.addAttribute("arquivo", arquivo);
 
         return "visualizador";
-
     }
 
 

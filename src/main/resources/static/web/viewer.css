@@ -8240,4 +8240,26 @@ dialog :link{
   font-size: 20px;
   font-weight: bold;
 }
+#watermark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+
+  transform:
+          translate(-50%, -50%)
+          rotate(-30deg);
+
+  font-size: 35px;
+  font-weight: bold;
+
+  color: rgba(255, 0, 0, 0.18);
+
+  text-align: center;
+
+  z-index: 9999;
+
+  pointer-events: none;
+
+  user-select: none;
+}
 
